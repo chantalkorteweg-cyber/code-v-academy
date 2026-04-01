@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Code-V Academy — Nulmeting Bias &amp; Inclusiviteit in Financiering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --cv-purple: #6B3FA0;
+  --cv-magenta: #A0277A;
+  --cv-rose: #C4166A;
+  --cv-accent: #D4145A;
+  --cv-deep: #1C0A2E;
+  --cv-mid: #3D1A5C;
+  --cv-light-purple: #EDE4F5;
+  --cv-light-rose: #FAE6F0;
+  --cv-warm-white: #FDFAF8;
+  --cv-text: #1C0A2E;
+  --cv-muted: #6B5B7A;
+  --cv-border: #D8C8E8;
+  --cv-grad: linear-gradient(135deg, #6B3FA0 0%, #A0277A 50%, #C4166A 100%);
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--cv-warm-white);
+  color: var(--cv-text);
+  min-height: 100vh;
+  padding-bottom: 4rem;
+}
+.shell {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* HEADER */
+.hdr {
+  position: relative;
+  overflow: hidden;
+  background: var(--cv-deep);
+  border-radius: 0 0 28px 28px;
+  margin-bottom: 2.25rem;
+  padding: 3rem 2.25rem 3rem;
+}
+.hdr-bg {
+  position: absolute;
+  inset: 0;
+  background: var(--cv-grad);
+  opacity: 0.88;
+}
+.hdr-v {
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 52px;
+  background: var(--cv-warm-white);
+  clip-path: polygon(0 100%, 50% 0, 100% 100%);
+}
+.hdr-inner {
+  position: relative;
+  z-index: 2;
+  color: #fff;
+}
+.logo-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 1.75rem;
+}
+.logo-circle {
+  width: 48px;
+  height: 48px;
+  background: rgba(255,255,255,0.15);
+  border: 1.5px solid rgba(255,255,255,0.4);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: #fff;
+}
+.logo-text {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.85);
+}
+.hdr h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(26px, 5vw, 36px);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #fff;
+  margin-bottom: 0.75rem;
+}
+.hdr-sub {
+  font-size: 14px;
+  color: rgba(255,255,255,0.75);
+  line-height: 1.75;
+  max-width: 520px;
+}
+.hdr-badge {
+  display: inline-block;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.3);
+  color: rgba(255,255,255,0.9);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 5px 14px;
+  border-radius: 20px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  margin-top: 1.1rem;
+}
+
+/* PROGRESS */
+.prog-wrap { margin-bottom: 1.5rem; }
+.prog-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--cv-muted);
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+.prog-track {
+  height: 4px;
+  background: var(--cv-border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.prog-fill {
+  height: 100%;
+  background: var(--cv-grad);
+  border-radius: 4px;
+  transition: width 0.5s ease;
+}
+
+/* DOTS */
+.dots-row {
+  display: flex;
+  gap: 5px;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cv-border);
+  transition: all 0.3s;
+}
+.dot.done { background: var(--cv-purple); }
+.dot.active { background: var(--cv-accent); width: 20px; border-radius: 4px; }
+
+/* QUESTION CARD */
+.qcard {
+  background: #fff;
+  border: 1px solid var(--cv-border);
+  border-radius: 18px;
+  padding: 2rem;
+  margin-bottom: 1.1rem;
+  box-shadow: 0 2px 16px rgba(107,63,160,0.07);
+}
+.q-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 1rem;
+}
+.q-num {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--cv-accent);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+.q-cat {
+  font-size: 10.5px;
+  color: var(--cv-muted);
+  background: var(--cv-light-purple);
+  padding: 3px 10px;
+  border-radius: 10px;
+  font-weight: 500;
+}
+.q-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--cv-deep);
+  line-height: 1.4;
+  margin-bottom: 0.85rem;
+}
+.q-data {
+  background: var(--cv-light-purple);
+  border-left: 3px solid var(--cv-purple);
+  border-radius: 0 8px 8px 0;
+  padding: 0.7rem 1rem;
+  font-size: 12.5px;
+  color: var(--cv-mid);
+  line-height: 1.7;
+  margin: 0.75rem 0 1.25rem;
+}
+.q-data strong { color: var(--cv-accent); font-weight: 600; }
+
+/* OPTIONS */
+.opts { display: flex; flex-direction: column; gap: 0.5rem; }
+.opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  cursor: pointer;
+  padding: 0.8rem 1.1rem;
+  border: 1.5px solid var(--cv-border);
+  border-radius: 11px;
+  transition: all 0.18s;
+  font-size: 14px;
+  color: var(--cv-text);
+  line-height: 1.5;
+  background: #fff;
+  user-select: none;
+}
+.opt:hover { border-color: var(--cv-purple); background: var(--cv-light-purple); }
+.opt.selected { border-color: var(--cv-accent); background: var(--cv-light-rose); }
+.radio {
+  width: 17px;
+  height: 17px;
+  min-width: 17px;
+  border-radius: 50%;
+  border: 1.5px solid var(--cv-border);
+  margin-top: 2px;
+  position: relative;
+  transition: all 0.18s;
+  background: #fff;
+  flex-shrink: 0;
+}
+.opt.selected .radio { border-color: var(--cv-accent); background: var(--cv-accent); }
+.opt.selected .radio::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 6px; height: 6px;
+  background: #fff;
+  border-radius: 50%;
+}
+
+/* NAVIGATION */
+.nav-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1.25rem;
+  gap: 12px;
+}
+.btn {
+  padding: 0.7rem 1.75rem;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  font-family: 'Inter', sans-serif;
+  transition: all 0.2s;
+  letter-spacing: 0.1px;
+}
+.btn-ghost {
+  background: #fff;
+  color: var(--cv-purple);
+  border: 1.5px solid var(--cv-border);
+}
+.btn-ghost:hover { border-color: var(--cv-purple); background: var(--cv-light-purple); }
+.btn-primary {
+  background: var(--cv-grad);
+  color: #fff;
+}
+.btn-primary:hover { opacity: 0.87; }
+.btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+/* RESULTS */
+.res-hdr {
+  position: relative;
+  overflow: hidden;
+  background: var(--cv-deep);
+  border-radius: 18px;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  color: #fff;
+  margin-bottom: 1.25rem;
+}
+.res-hdr-bg {
+  position: absolute;
+  inset: 0;
+  background: var(--cv-grad);
+  opacity: 0.82;
+}
+.res-hdr-inner { position: relative; z-index: 2; }
+.ring-wrap {
+  width: 132px;
+  height: 132px;
+  margin: 0 auto 1.25rem;
+  position: relative;
+}
+.ring-wrap svg { transform: rotate(-90deg); }
+.ring-center {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+.ring-pct {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px;
+  font-weight: 700;
+  color: #fff;
+  display: block;
+  line-height: 1;
+}
+.ring-lbl {
+  font-size: 10px;
+  color: rgba(255,255,255,0.7);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  display: block;
+  margin-top: 4px;
+}
+.res-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 0.5rem;
+}
+.res-sub {
+  font-size: 13.5px;
+  color: rgba(255,255,255,0.75);
+  line-height: 1.75;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+/* DOMAIN RESULTS */
+.domain-card {
+  background: #fff;
+  border: 1px solid var(--cv-border);
+  border-radius: 14px;
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 1rem;
+}
+.domain-card-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--cv-muted);
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  margin-bottom: 1.1rem;
+}
+.d-item { margin-bottom: 1rem; }
+.d-item:last-child { margin-bottom: 0; }
+.d-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.35rem;
+}
+.d-name { font-size: 13.5px; font-weight: 500; color: var(--cv-deep); }
+.d-score { font-size: 12px; color: var(--cv-muted); }
+.d-track {
+  background: var(--cv-border);
+  border-radius: 3px;
+  height: 5px;
+  overflow: hidden;
+}
+.d-fill {
+  height: 100%;
+  background: var(--cv-grad);
+  border-radius: 3px;
+  transition: width 1s ease;
+}
+
+/* NOTE */
+.note {
+  background: var(--cv-light-purple);
+  border-radius: 12px;
+  padding: 1.1rem 1.35rem;
+  font-size: 13px;
+  color: var(--cv-mid);
+  line-height: 1.75;
+  margin-bottom: 1.25rem;
+}
+.note strong { color: var(--cv-accent); font-weight: 600; }
+
+.res-actions { text-align: center; margin-top: 1rem; }
+
+/* FOOTER */
+.footer {
+  text-align: center;
+  margin-top: 3rem;
+  font-size: 11.5px;
+  color: var(--cv-muted);
+  letter-spacing: 0.5px;
+}
+.footer span {
+  display: inline-block;
+  width: 3px; height: 3px;
+  background: var(--cv-muted);
+  border-radius: 50%;
+  vertical-align: middle;
+  margin: 0 6px 2px;
+}
+
+@media (max-width: 480px) {
+  .hdr { padding: 2.25rem 1.5rem 2.75rem; }
+  .qcard { padding: 1.5rem; }
+  .q-text { font-size: 18px; }
+  .btn { padding: 0.65rem 1.25rem; font-size: 13px; }
+}
+</style>
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- HEADER -->
+  <div class="hdr">
+    <div class="hdr-bg"></div>
+    <div class="hdr-inner">
+      <div class="logo-row">
+        <div class="logo-circle">V</div>
+        <div class="logo-text">Code-V Academy</div>
+      </div>
+      <h1>Bias &amp; Inclusiviteit<br>in Financiering</h1>
+      <p class="hdr-sub">Deze self assessment geeft inzicht in je huidige kennis over de financieringskloof voor vrouwelijke ondernemers. Eerlijk antwoorden loont — dit is jouw nulmeting.</p>
+      <span class="hdr-badge">Nulmeting · Data Rapport 2025</span>
+    </div>
+    <div class="hdr-v"></div>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quiz-section">
+    <div class="prog-wrap">
+      <div class="prog-meta">
+        <span id="prog-label">Vraag 1 van 12</span>
+        <span id="prog-pct">8%</span>
+      </div>
+      <div class="prog-track">
+        <div class="prog-fill" id="prog-fill" style="width: 8.33%"></div>
+      </div>
+    </div>
+
+    <div class="dots-row" id="dots-row"></div>
+    <div id="question-area"></div>
+
+    <div class="nav-row">
+      <button class="btn btn-ghost" id="btn-prev" onclick="navigate(-1)" disabled>← Vorige</button>
+      <button class="btn btn-primary" id="btn-next" onclick="navigate(1)" disabled>Volgende →</button>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="result-section" style="display: none;">
+    <div class="res-hdr">
+      <div class="res-hdr-bg"></div>
+      <div class="res-hdr-inner">
+        <div class="ring-wrap">
+          <svg width="132" height="132" viewBox="0 0 132 132">
+            <circle cx="66" cy="66" r="55" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="9"/>
+            <circle cx="66" cy="66" r="55" fill="none" stroke="#fff" stroke-width="9"
+              stroke-linecap="round" id="ring-arc"
+              stroke-dasharray="345.4" stroke-dashoffset="345.4"/>
+          </svg>
+          <div class="ring-center">
+            <span class="ring-pct" id="pct-display">0%</span>
+            <span class="ring-lbl">Score</span>
+          </div>
+        </div>
+        <div class="res-title" id="result-title"></div>
+        <p class="res-sub" id="result-desc"></p>
+      </div>
+    </div>
+
+    <div class="domain-card">
+      <div class="domain-card-title">Resultaat per thema</div>
+      <div id="domain-results"></div>
+    </div>
+
+    <div class="note">
+      <strong>Dit is jouw nulmeting.</strong> Na afloop van de volledige Code-V Academy herhaal je deze assessment. Zo maak je je eigen leerprogressie zichtbaar — van bewustzijn naar concrete actie.
+    </div>
+
+    <div class="res-actions">
+      <button class="btn btn-ghost" onclick="restart()">Opnieuw beginnen</button>
+    </div>
+  </div>
+
+  <div class="footer">
+    Code-V Academy <span></span> Nulmeting 2025 <span></span> code-v.nl
+  </div>
+
+</div><!-- /shell -->
+
+<script>
+const questions = [
+  {
+    cat: "Feiten & Data",
+    q: "Welk aandeel van de €28,1 miljard goedgekeurde financiering in 2024 ging naar vrouwelijke ondernemers?",
+    data: "Bron: <strong>Code-V Data Rapport 2025</strong> — Van de totale financiering door Code-V-ondertekenaars in 2024 (€28,1 mrd) ontving een specifiek deel vrouwelijke ondernemers. Vrouwen vormen 38% van alle ondernemers in Nederland.",
+    opts: [
+      "Circa 38% — evenredig met hun aandeel",
+      "Circa 25%",
+      "13,7% (€3,86 miljard)",
+      "Circa 50%"
+    ],
+    ans: 2
+  },
+  {
+    cat: "Feiten & Data",
+    q: "Vrouwen vormen 37% van de zakelijke bankklanten, maar welk percentage van de financieringsaanvragen dienen zij in?",
+    data: "Bron: <strong>Code-V Data Rapport 2025</strong> — Dit verschil tussen klantaandeel en aanvraaggedrag is één van de kernbevindingen van het rapport. Bij alternatieve financiers is het beeld vergelijkbaar.",
+    opts: [
+      "37% — gelijk aan hun klantaandeel",
+      "30%",
+      "25%",
+      "42%"
+    ],
+    ans: 2
+  },
+  {
+    cat: "Drempels & Bias",
+    q: "Wat is de meest bepalende factor in de financieringskloof voor vrouwelijke ondernemers in Nederland, aldus het Code-V Data Rapport?",
+    data: "Bron: <strong>Code-V Data Rapport 2025</strong> — Vrouwen hebben bij banken een hogere goedkeuringsratio (74%) dan mannen (68%). De kloof zit dus eerder in het instapproces dan bij de uitkomst.",
+    opts: [
+      "Vrouwen worden vaker afgewezen bij de beoordeling",
+      "Vrouwen dienen minder aanvragen in en vragen om lagere bedragen",
+      "Vrouwen kiezen minder kapitaalintensieve sectoren",
+      "Vrouwen presenteren minder overtuigend"
+    ],
+    ans: 1
+  },
+  {
+    cat: "Drempels & Bias",
+    q: "Hoeveel minder ontvangen vrouwen per aanvraag bij banken ten opzichte van andere ondernemers, volgens het Code-V Data Rapport 2025?",
+    data: "Bron: <strong>Code-V Data Rapport 2025</strong> — Dit geldt ook bij alternatieve financiers: vrouwen ontvangen daar gemiddeld €20.320 (22%) minder per aanvraag. Bij investeerders vragen vrouwen gemiddeld €205.075 (52%) minder.",
+    opts: [
+      "Geen aantoonbaar verschil",
+      "€126.445 (10%) minder",
+      "€50.000 (5%) minder",
+      "€250.000 (20%) minder"
+    ],
+    ans: 1
+  },
+  {
+    cat: "Beleid & Processen",
+    q: "Welke aanpak adviseert het Code-V Data Rapport 2025 voor financiers om bias in het selectieproces te verminderen?",
+    data: "Bron: <strong>Code-V Data Rapport 2025</strong> — Het rapport onderscheidt vier actiegebieden voor banken: Awareness & Training, Process & Product, Communication & Relationship Management en Monitoring.",
+    opts: [
+      "Eenmalige diversiteitstraining voor het hele team",
+      "Herontwerp van processen, gendersystemen en besluitvormingsflows gecombineerd met onbewuste-biastraining",
+      "Publicatie van een jaarlijks diversiteitsverslag",
+      "Oprichten van een apart fonds specifiek voor vrouwen"
+    ],
+    ans: 1
+  },
+  {
+    cat: "Beleid & Processen",
+    q: "Wat is het economische potentieel van gelijke financieringstoegang voor vrouwelijke ondernemers in Nederland?",
+    data: "Bron: <strong>McKinsey &amp; ABN AMRO (2022)</strong>, geciteerd in het Code-V Data Rapport 2025 — Dit maakt inclusieve financiering niet alleen sociaal het juiste, maar ook economisch het slimme om te doen.",
+    opts: [
+      "€10 miljard extra per jaar",
+      "€50 miljard extra per jaar",
+      "€139 miljard extra economische waarde per jaar",
+      "Onbekend — betrouwbare data ontbreekt"
+    ],
+    ans: 2
+  },
+  {
+    cat: "Taal & Communicatie",
+    q: "Welke maatregel op het gebied van marketing helpt financiers aantoonbaar meer vrouwelijke ondernemers te bereiken?",
+    data: "Bron: <strong>Code-V Data Rapport 2025</strong> — Het rapport adviseert expliciet: 'Adapt marketing and outreach strategies to actively engage women entrepreneurs and educate them about available financial products.'",
+    opts: [
+      "Meer adverteren op LinkedIn",
+      "Gebruik van inclusieve taal, diverse beelden en actieve outreach richting vrouwelijke ondernemers",
+      "Kortere aanvraagformulieren aanbieden",
+      "Lagere drempelrentes communiceren"
+    ],
+    ans: 1
+  },
+  {
+    cat: "Taal & Communicatie",
+    q: "Hoe beïnvloedt de focus op 'hypergrowth' en kortetermijn-ROI in beoordelingskaders de toegang voor vrouwelijke ondernemers?",
+    data: "Bron: <strong>Code-V Data Rapport 2025</strong> — Vrouwelijk geleide bedrijven tonen een gemiddelde FTE-groei van 6,27% vs. 4,09%, maar richten zich vaker op langetermijn- en impactgedreven waardecreatie.",
+    opts: [
+      "Het maakt geen verschil — vrouwen worden gelijk beoordeeld",
+      "Het benadelt vrouwen niet, want zij groeien even snel",
+      "Traditionele metrics onderschatten de duurzame, langetermijn- en impactgerichte waarde die vrouwen creëren",
+      "Vrouwen presteren zwakker op alle gangbare groei-indicatoren"
+    ],
+    ans: 2
+  },
+  {
+    cat: "Samenwerking & Partnerships",
+    q: "Wat is de kern van de Code-V aanpak voor het aanpakken van de financieringskloof?",
+    data: "Bron: <strong>Code-V Data Rapport 2025</strong> — 107 publieke en private ondertekenaars werken samen. Code-V is het tweede land ter wereld (na het VK) dat een nationale financieringsdata-rapportage publiceert.",
+    opts: [
+      "Één grote bank die als trekker het voortouw neemt",
+      "Publiek-private samenwerking tussen banken, investeerders, ministeries, netwerkorganisaties en kennisinstellingen",
+      "Wetgeving die financiers verplicht gelijke quota te hanteren",
+      "Een apart overheidsloket voor vrouwelijke ondernemers"
+    ],
+    ans: 1
+  },
+  {
+    cat: "Samenwerking & Partnerships",
+    q: "Wat beveelt Code-V investeerders aan op het gebied van dealflow en netwerken?",
+    data: "Bron: <strong>Code-V Data Rapport 2025</strong> — Netwerk-asymmetrie speelt een grote rol: vrouwen hebben structureel minder toegang tot informele introductienetwerken bij financiers.",
+    opts: [
+      "Alleen inbound aanvragen verwerken",
+      "Actief dealflow uitbreiden om meer vrouwelijke ondernemers te bereiken én netwerkevents organiseren rond succesvolle vrouwelijke bedrijven",
+      "Hogere bedragen aanbieden aan vrouwen als compensatie voor de kloof",
+      "Aparte beoordelingscommissies instellen voor vrouwelijke ondernemers"
+    ],
+    ans: 1
+  },
+  {
+    cat: "Teamcompositie",
+    q: "Wat adviseert het Code-V Data Rapport 2025 over de samenstelling van besluitvormingsteams bij financiers?",
+    data: "Bron: <strong>Code-V Data Rapport 2025</strong> — 'All financiers should commit to increasing diversity among decision-makers across all financial institutions, not limited to investment committees.'",
+    opts: [
+      "Diversiteit is alleen relevant voor investeringscommissies",
+      "Het aanstellen van één vrouwelijke partner per organisatie volstaat",
+      "Structurele diversiteit in alle besluitvormingslagen — niet beperkt tot investeringscommissies",
+      "Diversiteit in teams leidt aantoonbaar tot lagere rendementen"
+    ],
+    ans: 2
+  },
+  {
+    cat: "Teamcompositie",
+    q: "Welke combinatie van maatregelen leidt tot structurele verbetering, aldus het Code-V Data Rapport 2025?",
+    data: "Bron: <strong>Code-V Data Rapport 2025</strong> — Het rapport benoemt vier pijlers voor alle financiers: bewustzijn, processen, communicatie én meting via genderdisaggregeerde data.",
+    opts: [
+      "Bewustwordingstraining alleen is voldoende",
+      "Een apart fonds voor vrouwen naast het reguliere fonds",
+      "De combinatie van divers team, herziene processen, inclusieve communicatie én meting met genderdisaggregeerde data",
+      "Meer vrouwen aannemen op junior niveau"
+    ],
+    ans: 2
+  }
+];
+
+const domains = [
+  "Feiten & Data",
+  "Drempels & Bias",
+  "Beleid & Processen",
+  "Taal & Communicatie",
+  "Samenwerking & Partnerships",
+  "Teamcompositie"
+];
+
+let current = 0;
+let answers = new Array(12).fill(-1);
+
+function renderDots() {
+  const container = document.getElementById('dots-row');
+  container.innerHTML = questions.map((_, i) => {
+    let cls = 'dot';
+    if (i === current) cls += ' active';
+    else if (answers[i] >= 0) cls += ' done';
+    return `<div class="${cls}"></div>`;
+  }).join('');
+}
+
+function renderQuestion() {
+  const q = questions[current];
+  const area = document.getElementById('question-area');
+  area.innerHTML = `
+    <div class="qcard">
+      <div class="q-meta">
+        <span class="q-num">Vraag ${current + 1}</span>
+        <span class="q-cat">${q.cat}</span>
+      </div>
+      <div class="q-text">${q.q}</div>
+      <div class="q-data">${q.data}</div>
+      <div class="opts">
+        ${q.opts.map((opt, i) => `
+          <div class="opt${answers[current] === i ? ' selected' : ''}" onclick="selectAnswer(${i})">
+            <div class="radio"></div>
+            <span>${opt}</span>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+
+  const pct = Math.round((current + 1) / 12 * 100);
+  document.getElementById('prog-fill').style.width = ((current + 1) / 12 * 100) + '%';
+  document.getElementById('prog-label').textContent = `Vraag ${current + 1} van 12`;
+  document.getElementById('prog-pct').textContent = pct + '%';
+  document.getElementById('btn-prev').disabled = current === 0;
+  document.getElementById('btn-next').disabled = answers[current] < 0;
+  document.getElementById('btn-next').textContent = current === 11 ? 'Resultaat bekijken →' : 'Volgende →';
+  renderDots();
+}
+
+function selectAnswer(i) {
+  answers[current] = i;
+  renderQuestion();
+}
+
+function navigate(dir) {
+  if (dir === 1 && current === 11) {
+    showResult();
+    return;
+  }
+  current = Math.max(0, Math.min(11, current + dir));
+  renderQuestion();
+}
+
+function showResult() {
+  document.getElementById('quiz-section').style.display = 'none';
+  document.getElementById('result-section').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  const correct = answers.reduce((sum, a, i) => sum + (a === questions[i].ans ? 1 : 0), 0);
+  const pct = Math.round(correct / 12 * 100);
+  const circumference = 345.4;
+
+  setTimeout(() => {
+    document.getElementById('ring-arc').style.strokeDashoffset =
+      circumference - (circumference * pct / 100);
+  }, 200);
+  document.getElementById('pct-display').textContent = pct + '%';
+
+  let title, desc;
+  if (pct < 40) {
+    title = "Veel te ontdekken";
+    desc = "Dit is precies het startpunt waarvoor de Code-V Academy is gemaakt. De data, inzichten en tools in de Academy helpen je de kloof te begrijpen én concreet aan te pakken binnen jouw organisatie.";
+  } else if (pct < 70) {
+    title = "Bewust & leergierig";
+    desc = "Je hebt een goede basis. De Academy verdiept je kennis en vertaalt inzichten naar concrete verbeteringen in beleid, processen, teamsamenstelling en communicatie.";
+  } else {
+    title = "Sterk fundament";
+    desc = "Solide kennis als startpunt. De Academy helpt je dit om te zetten in meetbare, structurele verandering — en anderen in jouw organisatie mee te nemen in die beweging.";
+  }
+
+  document.getElementById('result-title').textContent = title;
+  document.getElementById('result-desc').textContent = desc;
+
+  const dr = document.getElementById('domain-results');
+  dr.innerHTML = domains.map(domain => {
+    const idxs = questions.map((q, i) => q.cat === domain ? i : -1).filter(x => x >= 0);
+    const score = idxs.reduce((s, i) => s + (answers[i] === questions[i].ans ? 1 : 0), 0);
+    const p = Math.round(score / idxs.length * 100);
+    return `
+      <div class="d-item">
+        <div class="d-row">
+          <span class="d-name">${domain}</span>
+          <span class="d-score">${score}/${idxs.length} correct · ${p}%</span>
+        </div>
+        <div class="d-track">
+          <div class="d-fill" style="width: ${p}%"></div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function restart() {
+  answers = new Array(12).fill(-1);
+  current = 0;
+  document.getElementById('result-section').style.display = 'none';
+  document.getElementById('quiz-section').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  renderQuestion();
+}
+
+// Init
+renderQuestion();
+</script>
+</body>
+</html>
